@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta name="description" content="A fast current-month calendar for simple event planning.">
+  <title>Grubby's Month</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="month-header">
+      <div class="title-area">
+        <p class="eyebrow">Current month</p>
+        <h1 id="monthTitle">Month</h1>
+        <button class="share-button" id="openShareButton" type="button">Share URL</button>
+      </div>
+      <section class="glance-panel" aria-label="At a glance">
+        <div>
+          <span id="todayLabel">Today</span>
+          <strong id="todayCount">0 events</strong>
+        </div>
+        <div>
+          <span>Coming up</span>
+          <strong id="upcomingCount">0 events</strong>
+        </div>
+      </section>
+    </header>
+
+    <section class="quick-strip" aria-label="Upcoming events">
+      <div>
+        <p class="eyebrow">Next up</p>
+        <h2>Upcoming days, ready to open.</h2>
+      </div>
+      <ol id="upcomingList" class="upcoming-list"></ol>
+    </section>
+
+    <section class="calendar-wrap" aria-label="Monthly calendar">
+      <div class="weekday-row" aria-hidden="true">
+        <span>Sun</span>
+        <span>Mon</span>
+        <span>Tue</span>
+        <span>Wed</span>
+        <span>Thu</span>
+        <span>Fri</span>
+        <span>Sat</span>
+      </div>
+      <div id="calendarGrid" class="calendar-grid"></div>
+    </section>
+  </main>
+
+  <dialog id="eventDialog" class="event-dialog">
+    <form method="dialog" class="event-form" id="eventForm">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Plan the day</p>
+          <h2 id="dialogTitle">Add event</h2>
+        </div>
+        <button class="icon-button" id="closeDialogButton" type="button" aria-label="Close event editor">
+          <span aria-hidden="true">x</span>
+        </button>
+      </div>
+
+      <label>
+        <span>What needs doing?</span>
+        <input id="eventText" name="eventText" type="text" autocomplete="off" maxlength="90" placeholder="Example: Dentist, gym, call Sam" required>
+      </label>
+
+      <label>
+        <span>Time</span>
+        <input id="eventTime" name="eventTime" type="time" required>
+      </label>
+
+      <div class="form-actions">
+        <button class="secondary-button" id="clearDoneButton" type="button">Clear done</button>
+        <button class="primary-button" id="saveEventButton" value="default" type="submit">Save event</button>
+      </div>
+
+      <section class="day-events" aria-label="Events for selected day">
+        <h3>Saved for this date</h3>
+        <ul id="dayEventList"></ul>
+      </section>
+    </form>
+  </dialog>
+
+  <dialog id="shareDialog" class="event-dialog share-dialog">
+    <form method="dialog" class="event-form" id="shareForm">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Share calendar</p>
+          <h2>Share URL</h2>
+        </div>
+        <button class="icon-button" id="closeShareButton" type="button" aria-label="Close share URL">
+          <span aria-hidden="true">x</span>
+        </button>
+      </div>
+
+      <section class="share-events" aria-label="Events to leave out">
+        <div class="share-section-head">
+          <h3>Leave out</h3>
+          <span id="shareCount">0 included</span>
+        </div>
+        <ul id="shareEventList"></ul>
+      </section>
+
+      <label>
+        <span>Generated URL</span>
+        <textarea id="shareUrl" readonly rows="4"></textarea>
+      </label>
+
+      <div class="form-actions">
+        <button class="secondary-button" id="selectAllShareButton" type="button">Keep all</button>
+        <button class="primary-button" id="copyShareButton" type="button">Copy URL</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="eventItemTemplate">
+    <li>
+      <label class="event-check">
+        <input type="checkbox">
+        <span></span>
+      </label>
+      <button type="button" aria-label="Delete event">Delete</button>
+    </li>
+  </template>
+
+  <template id="shareItemTemplate">
+    <li>
+      <label class="event-check">
+        <input type="checkbox">
+        <span></span>
+      </label>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
